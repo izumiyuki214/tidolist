@@ -1,0 +1,243 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Spectral:wght@400;600&display=swap");
+
+:root {
+    --bg: #f7f2ea;
+    --card: #ffffff;
+    --ink: #1c1a16;
+    --muted: #6d655a;
+    --accent: #cb5c2d;
+    --accent-soft: #f4d4c6;
+    --shadow: rgba(47, 35, 23, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    background: radial-gradient(circle at top left, #fffdf8 0%, #f7f2ea 45%, #efe5d8 100%);
+    color: var(--ink);
+    min-height: 100vh;
+}
+
+.page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.page-header h1 {
+    font-family: "Spectral", serif;
+    font-size: 40px;
+    margin: 4px 0 0;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 12px;
+    margin: 0;
+    color: var(--muted);
+}
+
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    font-size: 26px;
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.toolbar {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.sort a {
+    text-decoration: none;
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #fff5ee;
+}
+
+.sort a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.flash {
+    background: #fff1e9;
+    color: var(--accent);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+}
+
+.list {
+    margin-top: 32px;
+}
+
+.list h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: var(--muted);
+}
+
+.card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 18px 40px var(--shadow);
+}
+
+.card.done {
+    opacity: 0.7;
+}
+
+.card-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.task-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.task-meta {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.task-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.ghost {
+    border: 1px solid #e2d7c9;
+    background: transparent;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.form {
+    margin-top: 32px;
+    display: grid;
+    gap: 18px;
+    background: var(--card);
+    padding: 24px;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px var(--shadow);
+}
+
+.form label {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.form input[type="text"],
+.form input[type="date"],
+.form textarea {
+    border: 1px solid #e2d7c9;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.ghost-link {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.error {
+    color: #b0362f;
+    font-size: 12px;
+}
+
+@media (max-width: 720px) {
+    .page {
+        padding: 32px 16px 60px;
+    }
+
+    .page-header h1 {
+        font-size: 30px;
+    }
+
+    .card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Taskbook</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Taskbook</p>
+            <h1 th:text="${mode == 'edit'} ? 'Edit Task' : 'Add Task'">Add Task</h1>
+        </div>
+        <a class="icon-button" href="/" aria-label="Back"><</a>
+    </header>
+
+    <form class="form" th:object="${task}"
+          th:action="${mode == 'edit'} ? @{'/tasks/' + ${task.id}} : @{/tasks}" method="post">
+        <label>
+            Title
+            <input type="text" th:field="*{title}" placeholder="Write a task title">
+            <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Error</span>
+        </label>
+
+        <label>
+            Note
+            <textarea rows="4" th:field="*{note}" placeholder="Optional details"></textarea>
+        </label>
+
+        <label>
+            Due date
+            <input type="date" th:field="*{dueDate}">
+        </label>
+
+        <label class="checkbox">
+            <input type="checkbox" th:field="*{completed}">
+            Completed
+        </label>
+
+        <div class="actions">
+            <button type="submit" class="primary" th:text="${mode == 'edit'} ? 'Save' : 'Create'">Create</button>
+            <a href="/" class="ghost-link">Cancel</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

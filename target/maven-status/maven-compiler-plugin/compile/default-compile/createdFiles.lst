@@ -1,0 +1,5 @@
+com/taskbook/TaskbookApplication.class
+com/taskbook/task/TaskRepository.class
+com/taskbook/task/TaskService.class
+com/taskbook/task/Task.class
+com/taskbook/task/TaskController.class

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Taskbook</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Taskbook</p>
+            <h1>Task Ledger</h1>
+        </div>
+        <a class="icon-button" href="/tasks/new" aria-label="Add task">+</a>
+    </header>
+
+    <section class="toolbar">
+        <div class="sort">
+            <span>Sort</span>
+            <a th:classappend="${sort == 'created'} ? 'active' : ''" href="/?sort=created">Created</a>
+            <a th:classappend="${sort == 'due'} ? 'active' : ''" href="/?sort=due">Due Date</a>
+        </div>
+        <div class="flash" th:if="${message}" th:text="${message}"></div>
+    </section>
+
+    <section class="list">
+        <h2>In Progress</h2>
+        <div class="card" th:each="task : ${tasks}" th:if="${!task.completed}">
+            <div class="card-main">
+                <a class="task-title" th:href="@{'/tasks/' + ${task.id} + '/edit'}"
+                   th:text="${task.title}">Task title</a>
+                <p class="task-meta">
+                    <span th:if="${task.dueDate != null}" th:text="${#temporals.format(task.dueDate, 'yyyy-MM-dd')}"></span>
+                    <span th:if="${task.dueDate == null}">No due date</span>
+                </p>
+                <p class="task-note" th:if="${task.note}" th:text="${task.note}"></p>
+            </div>
+            <form th:action="@{'/tasks/' + ${task.id} + '/toggle'}" method="post">
+                <button type="submit" class="ghost">Mark done</button>
+            </form>
+        </div>
+        <p class="empty" th:if="${#lists.isEmpty(tasks)}">No tasks yet.</p>
+    </section>
+
+    <section class="list">
+        <h2>Completed</h2>
+        <div class="card done" th:each="task : ${tasks}" th:if="${task.completed}">
+            <div class="card-main">
+                <a class="task-title" th:href="@{'/tasks/' + ${task.id} + '/edit'}"
+                   th:text="${task.title}">Task title</a>
+                <p class="task-meta">
+                    <span th:if="${task.dueDate != null}" th:text="${#temporals.format(task.dueDate, 'yyyy-MM-dd')}"></span>
+                    <span th:if="${task.dueDate == null}">No due date</span>
+                </p>
+                <p class="task-note" th:if="${task.note}" th:text="${task.note}"></p>
+            </div>
+            <form th:action="@{'/tasks/' + ${task.id} + '/toggle'}" method="post">
+                <button type="submit" class="ghost">Reopen</button>
+            </form>
+        </div>
+    </section>
+</div>
+</body>
+</html>
